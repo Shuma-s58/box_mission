@@ -1,5 +1,5 @@
 # Gazebo用の既定設定。実機ではREADMEのカメラ校正・寸法を変更。
-use_sim_time: true
+use_sim_time: false #true
 frame_id: map
 route_dir: routes_field
 initial_goal_file: goal.yaml
@@ -11,9 +11,9 @@ routes:
 image_dir: ~/box_mission_images
 hooks_file: box_hooks.py
 camera:
-  device: /dev/video0
-  width: 1280
-  height: 720
+  device: /dev/cam_under
+  width: 640 #1280
+  height: 480 #720
   warmup_frames: 10
   source: ros
   image_topic: /camera/image_raw
@@ -25,22 +25,22 @@ camera:
   lateral_m: 0.0
   mirrored: false
   intrinsics:
-    width: 1280
-    height: 720
+    width: 640 #1280
+    height: 480 #720
     fx: 913.999
     fy: 913.999
     cx: 640.0
     cy: 360.0
 ocr:
-  python: /home/ros/florence2_work/.venv/bin/python
-  script: /home/ros/florence2_work/florence2_ocr.py
+  python: /home/orne-box/florence2_jetson/.venv/bin/python
+  script: /home/orne-box/florence2_jetson/florence2_work/florence2_ocr.py
   device: auto
-  model: '/home/ros/florence2_work/Florence2-base'
+  model: '/home/orne-box/florence2_jetson/Florence2-base'
   timeout: 300.0
 follow_action: /follow_waypoints
 navigate_action: /navigate_to_pose
 spin_action: /spin
-next_file_service: /waypoint_sender_node/next_yaml
+next_file_service: /waypoint_sender_node/next_wp
 costmap_nodes:
 - /local_costmap/local_costmap
 - /global_costmap/global_costmap
@@ -49,9 +49,9 @@ spin_time_allowance: 45.0
 service_timeout: 10.0
 cancel_timeout: 15.0
 detector:
-  python: /home/ros/florence2_work/.venv/bin/python
-  script: /home/ros/florence2_work/florence2_phrase.py
-  model: '/home/ros/florence2_work/Florence2-base'
+  python: /home/orne-box/florence2_jetson/.venv/bin/python
+  script: /home/orne-box/florence2_jetson/florence2_work/florence2_phrase.py
+  model: '/home/orne-box/florence2_jetson/Florence2-base'
   device: auto
   text: A blue plastic storage box.
   timeout: 300.0
